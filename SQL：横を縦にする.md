@@ -23,7 +23,7 @@ UNION ALL
 SELECT col3 AS col FROM Hoge WHERE id = 1
 ```
 
-場合によっては `WITH` を使えば加工しやすくなる。
+場合によってはCTEを使えば加工しやすくなる。
 
 ```sql
 WITH x AS (SELECT * FROM Hoge WHERE id = 1),
