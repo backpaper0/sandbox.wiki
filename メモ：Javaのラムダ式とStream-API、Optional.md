@@ -1,4 +1,4 @@
-# `Optional<Optional<T>>` を `Optional<T>` に変換する
+## `Optional<Optional<T>>` を `Optional<T>` に変換する
 
 ```java
 Optional<Optional<T>> src = ...
@@ -8,7 +8,7 @@ Optional<T> dest = src.flatMap(opt -> opt);
 Optional<T> dest = src.flatMap(Function.identity());
 ```
 
-# `List<Optional<T>>` を `List<T>` に( `Optional.empty()` を除きつつ)変換する
+## `List<Optional<T>>` を `List<T>` に( `Optional.empty()` を除きつつ)変換する
 
 ```java
 List<Optional<T>> src = ...
@@ -20,7 +20,7 @@ List<T> dest = src.stream().flatMap(opt -> opt.map(Stream::of).orElseGet(Stream:
 List<T> dest = src.stream().filter(Optional::isPresent).map(Optional::get).collect(Collectors.toList());
 ```
 
-# AがダメならB、BがダメならC、という感じのやつ
+## AがダメならB、BがダメならC、という感じのやつ
 
 こんな感じでA、B、Cを試すメソッドがあるとして、
 
@@ -51,7 +51,7 @@ Stream.<Supplier<Optional<T>>> of(
     .orElse(defaultValue);
 ```
 
-# ラムダ式で再帰する
+## ラムダ式で再帰する
 
 普通にやると再帰できないので補助的な関数をかます。
 
